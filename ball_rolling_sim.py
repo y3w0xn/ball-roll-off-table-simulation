@@ -16,12 +16,12 @@ except ValueError:
 
 # --- 2. Physical constants and environment settings ---
 g = 9.81          # acceleration of gravity (m/s^2)
-R = 0.0125        # radius of the ball (m) - 2.5cm diameter reflection [cite: 150]
+R = 0.0125        # radius of the ball (m) - 2.5cm diameter reflection 
 h_table = 1.0     # table height (m)
 x_edge = 0.0      # table edge position (m)
 
 v_i = omega_i * R # horizontal initial velocity
-threshold = 28.0  # Critical angular velocity (rad/s) based on the paper where the kick phenomenon occurs [cite: 203]
+threshold = 28.0  # Critical angular velocity (rad/s) based on the paper where the kick phenomenon occurs 
 
 # Animation time axis data generation
 t_max = 0.45
@@ -35,7 +35,7 @@ if omega_i < threshold:
     v_actual = v_i * 1.35  # Reflection of increased horizontal speed due to kicking phenomenon
     # At low speed: Angular velocity increases as it leaves the table (reflecting the pattern in Fig. 3 of the paper)
     omega_actual_series = np.where(t_series < 0.15, omega_i, omega_i + (16.2 - omega_i) * (t_series - 0.15) / 0.15)
-    omega_actual_series = np.clip(omega_actual_series, omega_i, 16.2) # Convergence near final angular velocity of 16.2 rad/s [cite: 169]
+    omega_actual_series = np.clip(omega_actual_series, omega_i, 16.2) # Convergence near final angular velocity of 16.2 rad/s 
     has_kick = False
     v_actual = v_i
     # At high speeds: There is no kick phenomenon, so the angular velocity remains constant (reflecting the pattern in Fig. 4 of the paper)
